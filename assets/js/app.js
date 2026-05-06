@@ -19,6 +19,7 @@ const todoForm=document.getElementById('todoForm');
 const todoItemControl=document.getElementById('todoItemControl'); 
 const addTodo=document.getElementById('addTodo'); 
 const updateTodo=document.getElementById('updateTodo'); 
+const para=document.getElementById('para'); 
 
 
 
@@ -48,6 +49,10 @@ function todoSubmit(eve){
        }  
        
     todoArr.push(newObj);
+    if(todoArr.length>0){ 
+          todoContainer.classList.remove('d-none');
+           para.classList.add('d-none'); 
+        }
     let li =document.createElement('li'); 
        li.className ="list-group-item  d-flex justify-content-between"; 
       li.id=newObj.todoId; 
@@ -69,7 +74,11 @@ function onRemove(ele){
 
      todoArr.splice(getindex,1); 
       ele.closest('li').remove();
-
+   
+      if(todoArr.length===0 ){ 
+          todoContainer.classList.add('d-none');
+           para.classList.remove('d-none'); 
+        }
 } 
 
 let editId 
@@ -101,9 +110,7 @@ let getIndex = todoArr.findIndex(ele=>ele.todoId===update);
   
    addTodo.classList.remove('d-none') ;
    updateTodo.classList.add('d-none')
-
-
-
+ todoForm.reset();
 }
 
 
